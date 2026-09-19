@@ -3,7 +3,6 @@ local kube = import 'kube-ssa-compat.libsonnet';
 local gw = import 'lib/airlock-microgateway-operator.libsonnet';
 local com = import 'lib/commodore.libjsonnet';
 local kap = import 'lib/kapitan.libjsonnet';
-local redisSecretSync = import 'lib/redis-secret-sync.libsonnet';
 
 local inv = kap.inventory();
 
@@ -144,6 +143,9 @@ local toFiles(objects) = {
   for object in objects
 };
 
+// Generate a single resource of the given type for one instance.
+// The generator output is merged with the default parameters and the
+// instance-specific parameters, in that order.
 local resource(field, generator, name) =
   std.mergePatch(
     generator(kube.hyphenate(name)) + com.makeMergeable(
@@ -153,6 +155,9 @@ local resource(field, generator, name) =
     ),
     if has(params.instances[name], field) then params.instances[name][field] else {}
   );
+
+// Instance-independent resources
+local monitoringResources = import 'monitoring.jsonnet';
 
 // All per-instance resources, generated in an instance-outer loop
 local instanceResources = std.flatMap(
@@ -165,17 +170,16 @@ local instanceResources = std.flatMap(
       resource('egressNetpol', egressNetpol, instance.key),
       resource('sessionHandling', gw.SessionHandling, instance.key),
       resource('redisProvider', gw.RedisProvider, instance.key),
-    ] + (if has_cilium then [
-           GatewayCNPIngress(instance.key),
-           GatewayCNPEgress(instance.key),
-         ] else [])
-    + redisSecretSync.resources(instance.key),
+    ] + if has_cilium then [
+      GatewayCNPIngress(instance.key),
+      GatewayCNPEgress(instance.key),
+    ] else [],
   std.objectKeysValues(params.instances)
 );
 
 // Define outputs below
 toFiles(instanceResources) +
 namespaces
-+ (import 'monitoring.jsonnet')
++ monitoringResources
 + (import 'custom-responses.jsonnet')
 + (import 'lib/debug.jsonnet')
