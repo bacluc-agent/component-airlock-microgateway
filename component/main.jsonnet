@@ -155,6 +155,9 @@ local resource(field, generator, name) =
     if has(params.instances[name], field) then params.instances[name][field] else {}
   );
 
+local redisProviderFor(name) =
+  resource('redisProvider', gw.RedisProvider, name);
+
 // The gateway's own CNPs, only on Cilium-managed clusters
 local gatewayCNPs(instance) =
   if has_cilium then [
@@ -170,8 +173,10 @@ local instanceObjects(instance) =
     resource('pdb', pdb, instance.key),
     resource('egressNetpol', egressNetpol, instance.key),
     resource('sessionHandling', gw.SessionHandling, instance.key),
-    resource('redisProvider', gw.RedisProvider, instance.key),
-  ] + gatewayCNPs(instance) + btlspolicycnp.forInstance(instance.key) + redisSecretSync.resources(instance.key);
+    redisProviderFor(instance.key),
+  ] + gatewayCNPs(instance)
+   + btlspolicycnp.forInstance(instance.key)
+   + redisSecretSync.resources(instance.key, redisProviderFor(instance.key));
 
 // All per-instance resources, generated in an instance-outer loop
 local instanceResources = std.flatMap(instanceObjects, std.objectKeysValues(params.instances));

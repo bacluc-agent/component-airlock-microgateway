@@ -373,6 +373,9 @@ data:
             key: "REDIS_PASSWORD"
             secretName: "redis-creds-connection"
       sourceNamespace: "vshn-airlock-redis"
+      updateRedisProvider:
+        hostAndPort: true
+        username: true
     sessionHandling:
       metadata:
         name: "redis-session"
