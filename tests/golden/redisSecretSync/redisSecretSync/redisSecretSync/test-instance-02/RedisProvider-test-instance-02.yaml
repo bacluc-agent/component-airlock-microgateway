@@ -6,6 +6,10 @@ metadata:
   name: test-instance-02
   namespace: test-instance-02
 spec:
+  auth:
+    password:
+      secretRef:
+        name: redis-password
   tls:
     clientCertificate:
       secretRef:

@@ -5,3 +5,9 @@ metadata:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
   name: test-instance-01
   namespace: test-instance-01
+spec:
+  auth:
+    password:
+      secretRef:
+        name: redis-password
+    username: default

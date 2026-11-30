@@ -31,3 +31,15 @@
     name: redis-password
     namespace: test-instance-01
   type: Opaque
+- apiVersion: microgateway.airlock.com/v1alpha1
+  kind: RedisProvider
+  metadata:
+    name: test-instance-01
+    namespace: test-instance-01
+  spec:
+    auth:
+      username: new-user
+    mode:
+      standalone:
+        host: new.example
+        port: 6381
