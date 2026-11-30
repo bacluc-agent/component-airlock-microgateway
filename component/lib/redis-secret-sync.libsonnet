@@ -180,22 +180,9 @@ local secret(cfg, name, targetNamespace) =
   };
 
 local updateRedisProvider(cfg) = cfg.updateRedisProvider;
-local updateHost(cfg) = updateRedisProvider(cfg).host;
+local updateHostAndPort(cfg) = updateRedisProvider(cfg).hostAndPort;
 local updateUsername(cfg) = updateRedisProvider(cfg).username;
-local manageRedisProvider(cfg) = updateHost(cfg) || updateUsername(cfg);
-
-local providerAnnotations(cfg) =
-  local pointers = (
-    if updateHost(cfg) then [ '/spec/mode/standalone/host' ] else []
-  ) + (
-    if updateUsername(cfg) then [ '/spec/auth/username' ] else []
-  );
-  if std.get(cfg, 'enabled', false) && std.length(pointers) > 0 then {
-    'argocd.argoproj.io/ignore-differences': 'jsonPointers:\n%s' % std.join('\n', [
-      '- %s' % pointer
-      for pointer in pointers
-    ]),
-  } else {};
+local manageRedisProvider(cfg) = updateHostAndPort(cfg) || updateUsername(cfg);
 
 local redisProviderName(redisProvider) =
   redisProvider.metadata.name;
@@ -217,31 +204,32 @@ local passwordSource(cfg, authSecretName) =
   if target == null || !std.objectHas(target, redisPasswordKey) then null
   else target[redisPasswordKey];
 
-local valueExpression(cfg, source, key, indent) =
+local getValidValueFromSecret(cfg, source, key, indent) =
   local context = sourceContextName(cfg, source.secretName);
   local message = 'Secret %s in namespace %s has no non-empty key %s' % [ source.secretName, cfg.sourceNamespace, key ];
   std.join('\n', [
     'assert std.objectHas(%s.data, %s) : %s;' % [ context, std.manifestJson(key), std.manifestJson(message) ],
     '%slocal value = std.base64Decode(%s.data[%s]);' % [ indent, context, std.manifestJson(key) ],
     '%sassert std.length(value) > 0 : %s;' % [ indent, std.manifestJson(message) ],
-    '%svalue' % indent,
   ]);
 
 local redisProviderPatch(cfg, name, redisProvider) =
   local source = passwordSource(cfg, redisProviderAuthSecretName(redisProvider));
   local redisUsernameKeyInSourceSecret = 'REDIS_USERNAME';
   local redisHostKeyInSourceSecret = 'REDIS_HOST';
+  local redisPortKeyInSourceSecret = 'REDIS_PORT';
   local fields = (
     if updateUsername(cfg) then [
       '        auth: {',
-      '          username: %s,' % valueExpression(cfg, source, redisUsernameKeyInSourceSecret, '            '),
+      '          username: %s,' % (getValidValueFromSecret(cfg, source, redisUsernameKeyInSourceSecret, '            ') + '\n            value'),
       '        },',
     ] else []
   ) + (
-    if updateHost(cfg) then [
+    if updateHostAndPort(cfg) then [
       '        mode: {',
       '          standalone: {',
-      '            host: %s,' % valueExpression(cfg, source, redisHostKeyInSourceSecret, '              '),
+      '            host: %s,' % (getValidValueFromSecret(cfg, source, redisHostKeyInSourceSecret, '              ') + '\n              value'),
+      '            port: %s,' % (getValidValueFromSecret(cfg, source, redisPortKeyInSourceSecret, '              ') + '\n              std.parseInt(value)'),
       '          },',
       '        },',
     ] else []
@@ -374,7 +362,6 @@ local validRedisProvider(name, redisProvider) =
   true;
 
 {
-  redisProviderAnnotations(name): providerAnnotations(config(name)),
   resources(name, redisProvider):
     local cfg = config(name);
     local enabled = std.get(cfg, 'enabled', false);

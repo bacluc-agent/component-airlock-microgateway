@@ -155,11 +155,7 @@ local resource(field, generator, name) =
   );
 
 local redisProviderFor(name) =
-  resource('redisProvider', gw.RedisProvider, name) {
-    metadata+: {
-      annotations+: redisSecretSync.redisProviderAnnotations(name),
-    },
-  };
+  resource('redisProvider', gw.RedisProvider, name);
 
 // All per-instance resources, generated in an instance-outer loop
 local instanceResources = std.flatMap(

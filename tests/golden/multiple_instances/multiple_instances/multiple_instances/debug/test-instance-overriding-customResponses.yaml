@@ -314,7 +314,7 @@ data:
             secretName: "redis-creds-connection"
       sourceNamespace: "vshn-airlock-redis"
       updateRedisProvider:
-        host: true
+        hostAndPort: true
         username: true
     sessionHandling:
       spec:

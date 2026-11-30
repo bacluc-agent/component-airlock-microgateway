@@ -141,18 +141,17 @@ default:: `enabled: false`
 `updateRedisProvider`:: Controls updates to the instance's `RedisProvider`.
 The secret name is taken from the RedisProvider field `spec.auth.password.secretRef.name` and must match one of the secrets managed through `secrets`.
 The host and username are read from the source secret that provides the `redis.password` value of that secret.
-The host is read from key `REDIS_HOST` and the username from key `REDIS_USERNAME`.
-The host is written to `spec.mode.standalone.host` and the username to `spec.auth.username`.
-It assumes that the secret mapping a value to redis.password also has the REDIS_HOST and REDIS_USERNAME keys.
+The host is read from key `REDIS_HOST`, the port from `REDIS_PORT` and the username from key `REDIS_USERNAME`.
+The host and port are written to `spec.mode.standalone` and the username to `spec.auth.username`.
+It assumes that the secret mapping a value to redis.password also has the REDIS_HOST, REDIS_PORT and REDIS_USERNAME keys.
+You **must** not set `spec.mode.standalone.host` or `spec.mode.standalone.host` if you turn this feature on.
+Else there are conflicts with ArgoCD.
 type:: object
 default:: `host: true, username: true`
 
-`updateRedisProvider.host`:: Whether to update `spec.mode.standalone.host`.
+`updateRedisProvider.hostAndPort`:: Whether to update `spec.mode.standalone.host` and `spec.mode.standalone.port`.
 
 `updateRedisProvider.username`:: Whether to update `spec.auth.username`.
-
-When either update is enabled, the generated `RedisProvider` gets the `argocd.argoproj.io/ignore-differences` annotation for the managed fields.
-This prevents Argo CD from reverting the values written by espejote.
 
 `secrets`:: A map of the secrets to create in the instance namespace.
 The map key is the name of the secret in the instance namespace.

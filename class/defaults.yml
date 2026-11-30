@@ -45,7 +45,7 @@ parameters:
         enabled: false
         sourceNamespace: vshn-airlock-redis
         updateRedisProvider:
-          host: true
+          hostAndPort: true
           username: true
         secrets:
           redis-password:

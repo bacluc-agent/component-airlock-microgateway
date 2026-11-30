@@ -2,9 +2,6 @@ apiVersion: microgateway.airlock.com/v1alpha1
 kind: RedisProvider
 metadata:
   annotations:
-    argocd.argoproj.io/ignore-differences: |-
-      jsonPointers:
-      - /spec/mode/standalone/host
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
   name: test-instance-02
   namespace: test-instance-02
@@ -13,7 +10,6 @@ spec:
     password:
       secretRef:
         name: redis-password
-    username: default
   tls:
     clientCertificate:
       secretRef:
