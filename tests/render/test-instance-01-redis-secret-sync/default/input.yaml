@@ -13,6 +13,7 @@ context:
         data:
           REDIS_PASSWORD: cGFzc3dvcmQ=
           REDIS_HOST: cmVkaXMtbWFzdGVyLmV4YW1wbGU=
+          REDIS_PORT: NjM3OQ==
           REDIS_USERNAME: ZGVmYXVsdA==
           ca.crt: Y2E=
           tls.crt: Y3J0

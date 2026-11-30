@@ -41,3 +41,4 @@
     mode:
       standalone:
         host: rotated.example
+        port: 6380

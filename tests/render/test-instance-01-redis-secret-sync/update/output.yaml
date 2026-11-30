@@ -42,3 +42,4 @@
     mode:
       standalone:
         host: new.example
+        port: 6381

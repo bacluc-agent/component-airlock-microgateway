@@ -13,6 +13,7 @@ context:
         data:
           REDIS_PASSWORD: cm90YXRlZC1wYXNz
           REDIS_HOST: cm90YXRlZC5leGFtcGxl
+          REDIS_PORT: NjM4MA==
           REDIS_USERNAME: cm90YXRlZA==
           ca.crt: cm90YXRlZC1jYQ==
           tls.crt: cm90YXRlZC1jcnQ=

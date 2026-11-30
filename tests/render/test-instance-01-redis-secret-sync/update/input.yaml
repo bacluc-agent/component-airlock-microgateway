@@ -24,6 +24,7 @@ context:
         data:
           REDIS_PASSWORD: bmV3LXBhc3N3b3Jk
           REDIS_HOST: bmV3LmV4YW1wbGU=
+          REDIS_PORT: NjM4MQ==
           REDIS_USERNAME: bmV3LXVzZXI=
           ca.crt: Y2E=
           tls.crt: Y3J0
