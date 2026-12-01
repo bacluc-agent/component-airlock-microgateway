@@ -175,8 +175,8 @@ local instanceObjects(instance) =
     resource('sessionHandling', gw.SessionHandling, instance.key),
     redisProviderFor(instance.key),
   ] + gatewayCNPs(instance)
-   + btlspolicycnp.forInstance(instance.key)
-   + redisSecretSync.resources(instance.key, redisProviderFor(instance.key));
+  + btlspolicycnp.forInstance(instance.key)
+  + redisSecretSync.resources(instance.key, redisProviderFor(instance.key));
 
 // All per-instance resources, generated in an instance-outer loop
 local instanceResources = std.flatMap(instanceObjects, std.objectKeysValues(params.instances));
