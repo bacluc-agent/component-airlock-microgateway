@@ -82,6 +82,9 @@ data:
     gateway:
       spec:
         gatewayClassName: "test-default"
+        infrastructure:
+          parametersRef:
+            name: "default-gateway-parameters"
         listeners:
         - allowedRoutes:
             namespaces:

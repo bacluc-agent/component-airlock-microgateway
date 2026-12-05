@@ -94,6 +94,9 @@ data:
         name: "custom-gateway"
       spec:
         gatewayClassName: "test-default"
+        infrastructure:
+          parametersRef:
+            name: "custom-gateway-parameters-ref"
         listeners:
         - allowedRoutes:
             namespaces:
@@ -163,6 +166,8 @@ data:
           downstream:
             remoteIP:
               proxyProtocol: {}
+          sessionHandlingRef:
+            name: "custom-session-handling-ref"
         features:
           envoyExtensionPolicyEnabled: true
           insecureTLSAllowed: true
@@ -281,6 +286,9 @@ data:
           standalone:
             host: "redis-master"
             port: 6379
+        persistence:
+          redisProviderRef:
+            name: "custom-redis-provider-ref"
         timeouts:
           connect: "10s"
           maxDuration: "2s"
