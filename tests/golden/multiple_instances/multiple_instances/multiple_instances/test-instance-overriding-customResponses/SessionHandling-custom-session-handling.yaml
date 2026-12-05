@@ -17,7 +17,7 @@ spec:
       port: 6379
   persistence:
     redisProviderRef:
-      name: custom-redis-provider
+      name: custom-redis-provider-ref
   timeouts:
     connect: 10s
     maxDuration: 2s

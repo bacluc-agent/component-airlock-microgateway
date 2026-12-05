@@ -59,7 +59,7 @@ spec:
       remoteIP:
         proxyProtocol: {}
     sessionHandlingRef:
-      name: custom-session-handling
+      name: custom-session-handling-ref
   features:
     envoyExtensionPolicyEnabled: true
     insecureTLSAllowed: true

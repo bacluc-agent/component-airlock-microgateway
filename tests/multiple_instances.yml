@@ -103,6 +103,9 @@ parameters:
       gateway:
         spec:
           gatewayClassName: test-default
+          infrastructure:
+            parametersRef:
+              name: default-gateway-parameters
           listeners:
             - allowedRoutes:
                 namespaces:
@@ -346,9 +349,17 @@ parameters:
         gateway:
           metadata:
             name: custom-gateway
+          spec:
+            infrastructure:
+              parametersRef:
+                name: custom-gateway-parameters-ref
         sessionHandling:
           metadata:
             name: custom-session-handling
+          spec:
+            persistence:
+              redisProviderRef:
+                name: custom-redis-provider-ref
         redisProvider:
           metadata:
             name: custom-redis-provider
@@ -361,6 +372,8 @@ parameters:
             name: custom-gateway-parameters
           spec:
             defaults:
+              sessionHandlingRef:
+                name: custom-session-handling-ref
               customResponses:
                 local:
                   - statusCodeCondition:
