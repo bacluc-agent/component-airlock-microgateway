@@ -345,6 +345,8 @@ parameters:
                     node-role.kubernetes.io/test: ""
       test-instance-02: {}
       test-instance-null: null
+      # The objects referenced below deliberately do not exist. The goldens show
+      # that an explicit instance cross-reference wins over the derived value.
       test-instance-overriding-customResponses:
         gateway:
           metadata:

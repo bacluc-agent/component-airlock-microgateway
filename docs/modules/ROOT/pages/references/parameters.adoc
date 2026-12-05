@@ -18,7 +18,12 @@ This follows the same multi-instance pattern as https://github.com/projectsyn/co
 * `sessionHandling.spec.persistence.redisProviderRef.name` — the RedisProvider name (or the `redisProvider.metadata.name` override)
 * `httpRedirect.spec.parentRefs[].name` — the Gateway name
 * `pdb.metadata.name`/`namespace`/`labels` — the instance name
+* `pdb.spec.selector.matchLabels['gateway.networking.k8s.io/gateway-name']` — the Gateway name
 * `egressNetpol.spec.podSelector.matchLabels['gateway.networking.k8s.io/gateway-name']` — the Gateway name
+
+A derived name is the instance's own `metadata.name` override if present, otherwise `default.<field>.metadata.name`, otherwise the hyphenated instance key.
+
+The derived cross-references are applied after the `default` layer, so a cross-reference set only in `default.<field>.spec` is replaced by the derived per-instance value and must be set on the instance to win.
 
 == `namespace`
 
