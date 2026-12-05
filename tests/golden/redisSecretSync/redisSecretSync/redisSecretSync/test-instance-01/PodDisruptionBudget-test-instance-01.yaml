@@ -5,3 +5,7 @@ metadata:
     gateway.networking.k8s.io/gateway-name: test-instance-01
   name: test-instance-01
   namespace: test-instance-01
+spec:
+  selector:
+    matchLabels:
+      gateway.networking.k8s.io/gateway-name: test-instance-01

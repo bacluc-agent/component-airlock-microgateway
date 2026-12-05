@@ -232,10 +232,21 @@ local httpRedirectResource(name) =
 
 local pdbResource(name) =
   std.mergePatch(
-    pdb(kube.hyphenate(name)) + com.makeMergeable(
-      if has(params.default, 'pdb')
-      then std.mergePatch(params.default.pdb, metadataNamespace(name))
-      else metadataNamespace(name)
+    std.mergePatch(
+      pdb(kube.hyphenate(name)) + com.makeMergeable(
+        if has(params.default, 'pdb')
+        then std.mergePatch(params.default.pdb, metadataNamespace(name))
+        else metadataNamespace(name)
+      ),
+      {
+        spec: {
+          selector: {
+            matchLabels: {
+              'gateway.networking.k8s.io/gateway-name': resourceName('gateway', name),
+            },
+          },
+        },
+      }
     ),
     if has(params.instances[name], 'pdb') then params.instances[name].pdb else {}
   );
