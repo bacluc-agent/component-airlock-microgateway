@@ -203,7 +203,7 @@ data:
         hostnames:
         - "*.test.com"
         parentRefs:
-        - {}
+        - name: "explicitly-named-gateway"
         rules:
         - filters:
           - requestRedirect:

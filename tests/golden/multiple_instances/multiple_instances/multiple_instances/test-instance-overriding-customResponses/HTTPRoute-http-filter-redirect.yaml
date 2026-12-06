@@ -7,7 +7,7 @@ spec:
   hostnames:
     - '*.test.com'
   parentRefs:
-    - name: custom-gateway
+    - name: explicitly-named-gateway
   rules:
     - filters:
         - requestRedirect:
