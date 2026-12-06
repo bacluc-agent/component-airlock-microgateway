@@ -368,7 +368,7 @@ parameters:
         httpRedirect:
           spec:
             parentRefs:
-              - name: explicit-gateway
+              - {}
         gatewayParameters:
           metadata:
             name: custom-gateway-parameters
