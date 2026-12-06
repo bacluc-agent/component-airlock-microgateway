@@ -36,9 +36,6 @@ local pdb(name='') = {
   metadata: {
     namespace: name,
     name: name,
-    labels: {
-      'gateway.networking.k8s.io/gateway-name': name,
-    },
   },
 };
 
@@ -230,7 +227,7 @@ local httpRedirectResource(name) =
     if has(params.instances[name], 'httpRedirect') then params.instances[name].httpRedirect else {}
   );
 
-local pdbResource(name) =
+local pdbResource(name, gatewayName) =
   std.mergePatch(
     std.mergePatch(
       pdb(kube.hyphenate(name)) + com.makeMergeable(
@@ -239,10 +236,15 @@ local pdbResource(name) =
         else metadataNamespace(name)
       ),
       {
+        metadata: {
+          labels: {
+            'gateway.networking.k8s.io/gateway-name': gatewayName,
+          },
+        },
         spec: {
           selector: {
             matchLabels: {
-              'gateway.networking.k8s.io/gateway-name': resourceName('gateway', name),
+              'gateway.networking.k8s.io/gateway-name': gatewayName,
             },
           },
         },
@@ -312,7 +314,7 @@ local instanceResources = std.flatMap(
       gatewayResource(name),
       gatewayParametersResource(name),
       withGatewayRefs(httpRedirectResource(name), gatewayName),
-      pdbResource(name),
+      pdbResource(name, gatewayName),
       egressNetpolResource(name, gatewayName),
       sessionHandlingResource(name),
       redisProviderResource(name),
