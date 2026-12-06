@@ -17,7 +17,7 @@ This follows the same multi-instance pattern as https://github.com/projectsyn/co
 * `gatewayParameters.spec.defaults.sessionHandlingRef.name` — the SessionHandling name (or the `sessionHandling.metadata.name` override)
 * `sessionHandling.spec.persistence.redisProviderRef.name` — the RedisProvider name (or the `redisProvider.metadata.name` override)
 * `httpRedirect.spec.parentRefs[].name` — the Gateway name
-* `pdb.metadata.name`/`namespace` — generated from the instance name by default; explicit metadata in `default.pdb` or the per-instance `pdb` takes precedence
+* `pdb.metadata.name`/`namespace` — generated from the instance name by default; explicit metadata in `default.pdb` (name only, the namespace is pinned to the instance namespace) or the per-instance `pdb` takes precedence
 * `pdb.metadata.labels['gateway.networking.k8s.io/gateway-name']`/`pdb.spec.selector.matchLabels['gateway.networking.k8s.io/gateway-name']` and the CiliumNetworkPolicy `spec.endpointSelector` — the resolved Gateway name
 * `egressNetpol.spec.podSelector.matchLabels['gateway.networking.k8s.io/gateway-name']` — the Gateway name
 
