@@ -4,6 +4,7 @@ on:
     branches:
       - master
   push:
+  workflow_dispatch:
 
 env:
   COMPONENT_NAME: airlock-microgateway
@@ -38,6 +39,7 @@ jobs:
           - multiple_instances
           - sessionStoreMonitoring
           - monitoring
+          - redisSecretSync
     defaults:
       run:
         working-directory: ${{ env.COMPONENT_NAME }}
@@ -57,6 +59,7 @@ jobs:
           - multiple_instances
           - sessionStoreMonitoring
           - monitoring
+          - redisSecretSync
     defaults:
       run:
         working-directory: ${{ env.COMPONENT_NAME }}
@@ -66,3 +69,18 @@ jobs:
           path: ${{ env.COMPONENT_NAME }}
       - name: Golden diff
         run: make golden-diff -e instance=${{ matrix.instance }}
+  espejote:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.COMPONENT_NAME }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: ${{ env.COMPONENT_NAME }}
+      - name: Render espejote templates
+        run: make test-espejote
+      - name: Check espejote render output is reproducible
+        run: |
+          make gen-espejote
+          git diff --exit-code -- tests/render/

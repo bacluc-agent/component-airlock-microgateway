@@ -1,0 +1,20 @@
+# Error case: the previous redis secret source is missing, so the sync must abort.
+triggers:
+  - {}
+context:
+  - name: source_secret_0
+    resources:
+      - apiVersion: v1
+        kind: Secret
+        metadata:
+          name: redis-creds-connection
+          namespace: vshn-airlock-redis
+        data:
+          REDIS_PASSWORD: cGFzc3dvcmQ=
+          ca.crt: Y2E=
+          tls.crt: Y3J0
+          tls.key: a2V5
+        type: Opaque
+  - name: source_secret_1
+    resources: []
+libraries: {}

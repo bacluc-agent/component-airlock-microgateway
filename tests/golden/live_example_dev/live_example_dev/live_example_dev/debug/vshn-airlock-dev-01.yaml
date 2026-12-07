@@ -349,6 +349,11 @@ data:
           clientCertificate:
             secretRef:
               name: "redis-clientcert"
+    redisSecretSync:
+      enabled: false
+      secrets:
+        redis: "redis-creds-connection"
+      sourceNamespace: "vshn-airlock-redis"
     sessionHandling:
       metadata:
         name: "redis-session"
