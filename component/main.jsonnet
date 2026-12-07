@@ -3,6 +3,7 @@ local kube = import 'kube-ssa-compat.libsonnet';
 local gw = import 'lib/airlock-microgateway-operator.libsonnet';
 local com = import 'lib/commodore.libjsonnet';
 local kap = import 'lib/kapitan.libjsonnet';
+local redisSecretSync = import 'lib/redis-secret-sync.libsonnet';
 
 local inv = kap.inventory();
 
@@ -304,10 +305,10 @@ local instanceResources = std.flatMap(
       egressNetpolResource(name, gatewayName),
       sessionHandlingResource(name),
       redisProviderResource(name),
-    ] + if has_cilium then [
-      GatewayCNPIngress(name, gatewayName),
-      GatewayCNPEgress(name, gatewayName),
-    ] else [],
+    ] + (if has_cilium then [
+           GatewayCNPIngress(name, gatewayName),
+           GatewayCNPEgress(name, gatewayName),
+         ] else []) + redisSecretSync.resources(name),
   std.filter(function(instance) instance.value != null, std.objectKeysValues(params.instances))
 );
 
