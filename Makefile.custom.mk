@@ -19,4 +19,4 @@ test-espejote-one: clean .compile ## Render one espejote ManagedResource (MR=<di
 gen-espejote: instance = $(espejote_instance)
 gen-espejote: commodore_args += -f tests/$(instance).yml
 gen-espejote: clean .compile ## Regenerate all espejote render output files, creating missing ones
-	ESPEJOTE_CMD="$(ESPEJOTE_CMD)" ESPEJOTE_INSTANCE="$(espejote_instance)" bash tests/render/run.sh --update
+	ESPEJOTE_CMD="$(ESPEJOTE_CMD)" ESPEJOTE_INSTANCE="$(espejote_instance)" ESPEJOTE_UPDATE=1 bash tests/render/run.sh

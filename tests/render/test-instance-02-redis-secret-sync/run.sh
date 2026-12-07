@@ -9,7 +9,7 @@ ESPEJOTE_CMD="${ESPEJOTE_CMD:-espejote}"
 NAMESPACE="test-instance-02"
 RESOURCE="redis-secret-sync"
 UPDATE=0
-if [ "${1:-}" = "--update" ]; then UPDATE=1; fi
+if [ "${1:-}" = "--update" ] || [ "${ESPEJOTE_UPDATE:-0}" = "1" ]; then UPDATE=1; fi
 
 cd "$ROOT"
 
