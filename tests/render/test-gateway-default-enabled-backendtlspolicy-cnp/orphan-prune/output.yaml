@@ -1,0 +1,61 @@
+---
+- apiVersion: cilium.io/v2
+  kind: CiliumNetworkPolicy
+  metadata:
+    annotations:
+      espejote.io/source-service: external-backend
+    labels:
+      espejote.io/managed-resource: backendtlspolicy-cnp
+    name: external-backend-c29b21042dea9eac0e6a
+    namespace: test-gateway-default-enabled
+  spec:
+    egress:
+    - toFQDNs:
+      - matchName: eu.api.example.org
+      toPorts:
+      - ports:
+        - port: "443"
+          protocol: TCP
+        serverNames:
+        - api.example.org
+    endpointSelector:
+      matchLabels:
+        gateway.networking.k8s.io/gateway-name: test-gateway-default-enabled
+- apiVersion: cilium.io/v2
+  kind: CiliumNetworkPolicy
+  metadata:
+    annotations:
+      espejote.io/source-service: external-backend-2
+    labels:
+      espejote.io/managed-resource: backendtlspolicy-cnp
+    name: external-backend-2-cd26f55d9469332f8427
+    namespace: test-gateway-default-enabled
+  spec:
+    egress:
+    - toFQDNs:
+      - matchName: us.api.example.org
+      toPorts:
+      - ports:
+        - port: "8443"
+          protocol: TCP
+        serverNames:
+        - api.example.org
+    endpointSelector:
+      matchLabels:
+        gateway.networking.k8s.io/gateway-name: test-gateway-default-enabled
+- __internal_use_espejote_lib_deletion:
+    delete: true
+  apiVersion: cilium.io/v2
+  kind: CiliumNetworkPolicy
+  metadata:
+    labels:
+      espejote.io/managed-resource: backendtlspolicy-cnp
+    name: external-backend-tls
+    namespace: test-gateway-default-enabled
+  spec:
+    egress:
+    - toFQDNs:
+      - matchName: eu.api.example.org
+    endpointSelector:
+      matchLabels:
+        gateway.networking.k8s.io/gateway-class-name: microgateway-cloudscale

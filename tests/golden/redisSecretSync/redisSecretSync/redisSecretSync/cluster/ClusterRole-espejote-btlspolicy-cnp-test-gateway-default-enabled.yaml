@@ -1,0 +1,21 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: espejote-btlspolicy-cnp-test-gateway-default-enabled
+rules:
+  - apiGroups:
+      - ''
+    resources:
+      - services
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - x-openshift.microgateway.airlock.com
+    resources:
+      - backendtlspolicies
+    verbs:
+      - get
+      - list
+      - watch

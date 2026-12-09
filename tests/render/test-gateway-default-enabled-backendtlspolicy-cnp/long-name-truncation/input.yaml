@@ -1,0 +1,38 @@
+# Scenario long-name-truncation — both service names exceed the 42-char budget
+# left by the 20-char hash plus separator, so each CNP name is the truncated
+# service name + '-' + the FULL 20-char hash (63 chars total; the hash is never
+# shortened). Service B's cut lands exactly on a dash, which yields the legal
+# name--hash double dash; service A's cut lands mid-token. The
+# espejote.io/source-service annotation keeps the full untruncated name.
+triggers:
+  - {}
+context:
+  - name: services
+    resources:
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: payments-external-api-gateway-backend-eu-central-1-prod-01
+          namespace: source
+        spec:
+          type: ExternalName
+          externalName: eu.api.example.org
+          ports:
+            - port: 443
+              protocol: TCP
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: payments-external-apis-gateway-backend-eu-central-1-prod-01
+          namespace: source
+        spec:
+          type: ExternalName
+          externalName: west.api.example.org
+          ports:
+            - port: 8443
+              protocol: TCP
+  - name: backendtlspolicies
+    resources: []
+  - name: ciliumnetworkpolicies
+    resources: []
+libraries: {}
