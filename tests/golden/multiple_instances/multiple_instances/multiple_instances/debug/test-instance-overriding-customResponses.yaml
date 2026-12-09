@@ -96,6 +96,8 @@ data:
         gatewayClassName: "test-default"
         infrastructure:
           parametersRef:
+            group: "example.com"
+            kind: "CustomGatewayParameters"
             name: "custom-gateway-parameters-ref"
         listeners:
         - allowedRoutes:

@@ -103,9 +103,6 @@ parameters:
       gateway:
         spec:
           gatewayClassName: test-default
-          infrastructure:
-            parametersRef:
-              name: default-gateway-parameters
           listeners:
             - allowedRoutes:
                 namespaces:
@@ -354,6 +351,8 @@ parameters:
           spec:
             infrastructure:
               parametersRef:
+                group: example.com
+                kind: CustomGatewayParameters
                 name: custom-gateway-parameters-ref
         sessionHandling:
           metadata:
