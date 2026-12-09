@@ -1,6 +1,7 @@
 // main template for airlock-microgateway
 local kube = import 'kube-ssa-compat.libsonnet';
 local gw = import 'lib/airlock-microgateway-operator.libsonnet';
+local btlspolicycnp = import 'lib/backendtlspolicy-cnp.libsonnet';
 local com = import 'lib/commodore.libjsonnet';
 local kap = import 'lib/kapitan.libjsonnet';
 local redisSecretSync = import 'lib/redis-secret-sync.libsonnet';
@@ -140,7 +141,7 @@ local GatewayCNPIngress(name) =
   };
 
 local toFiles(objects) = {
-  ['%s/%s-%s' % [ object.metadata.namespace, object.kind, object.metadata.name ]]: object
+  ['%s/%s-%s' % [ std.get(object.metadata, 'namespace', 'cluster'), object.kind, object.metadata.name ]]: object
   for object in objects
 };
 
@@ -169,7 +170,8 @@ local instanceResources = std.flatMap(
            GatewayCNPIngress(instance.key),
            GatewayCNPEgress(instance.key),
          ] else [])
-    + redisSecretSync.resources(instance.key),
+    + redisSecretSync.resources(instance.key)
+    + btlspolicycnp.forInstance(instance.key),
   std.objectKeysValues(params.instances)
 );
 

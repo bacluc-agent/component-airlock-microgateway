@@ -1,0 +1,41 @@
+---
+- apiVersion: cilium.io/v2
+  kind: CiliumNetworkPolicy
+  metadata:
+    annotations:
+      espejote.io/source-service: payments-external-api-gateway-backend-eu-central-1-prod-01
+    labels:
+      espejote.io/managed-resource: backendtlspolicy-cnp
+    name: payments-external-api-gateway-backend-eu-c-4ddaf300d13675fc33a7
+    namespace: test-gateway-default-enabled
+  spec:
+    egress:
+    - toFQDNs:
+      - matchName: eu.api.example.org
+      toPorts:
+      - ports:
+        - port: "443"
+          protocol: TCP
+    endpointSelector:
+      matchLabels:
+        gateway.networking.k8s.io/gateway-name: test-gateway-default-enabled
+- apiVersion: cilium.io/v2
+  kind: CiliumNetworkPolicy
+  metadata:
+    annotations:
+      espejote.io/source-service: payments-external-apis-gateway-backend-eu-central-1-prod-01
+    labels:
+      espejote.io/managed-resource: backendtlspolicy-cnp
+    name: payments-external-apis-gateway-backend-eu--214b787c20aa0e6c0001
+    namespace: test-gateway-default-enabled
+  spec:
+    egress:
+    - toFQDNs:
+      - matchName: west.api.example.org
+      toPorts:
+      - ports:
+        - port: "8443"
+          protocol: TCP
+    endpointSelector:
+      matchLabels:
+        gateway.networking.k8s.io/gateway-name: test-gateway-default-enabled

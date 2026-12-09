@@ -39,7 +39,7 @@ for input in "${INPUTS[@]}"; do
     continue
   fi
   if grep -q '^Error:' "$TMP_ERR"; then
-    if [ -f "$HERE/$CASE_DIR/error.txt" ] && grep -qF "$(cat "$HERE/$CASE_DIR/error.txt")" "$TMP_ERR"; then
+    if [ -s "$HERE/$CASE_DIR/error.txt" ] && grep -qF "$(cat "$HERE/$CASE_DIR/error.txt")" "$TMP_ERR"; then
       continue
     fi
     echo "FAIL: render failed for $CASE" >&2
@@ -47,7 +47,7 @@ for input in "${INPUTS[@]}"; do
     FAILED=1
     continue
   fi
-  if [ -f "$HERE/$CASE_DIR/error.txt" ]; then
+  if [ -s "$HERE/$CASE_DIR/error.txt" ]; then
     echo "FAIL: render succeeded for $CASE but an error was expected" >&2
     FAILED=1
     continue
