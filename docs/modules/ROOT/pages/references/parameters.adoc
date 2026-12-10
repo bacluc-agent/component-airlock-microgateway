@@ -26,7 +26,7 @@ A derived name is the instance's own `metadata.name` override if present, otherw
 
 The derived cross-references are applied after the `default` layer, so a cross-reference set only in `default.<field>.spec` is replaced by the derived per-instance value and must be set on the instance to win. The exception is `httpRedirect.spec.parentRefs[].name`, which is only filled in when the parent reference sets no name.
 
-Monitoring is a separate Kapitan input (`component/monitoring.jsonnet`, see `class/airlock-microgateway.yml:12-15`) and is rendered only when `monitoring.enabled` is set (`component/monitoring.jsonnet:241`).
+Monitoring is a separate Kapitan input (`component/monitoring.jsonnet`, see `class/airlock-microgateway.yml:12-15`) and is rendered only when `monitoring.enabled` is `true` (`component/monitoring.jsonnet:241`).
 An instance set to `null` is skipped entirely (`component/main.jsonnet:62-63,325`).
 
 == `namespace`
