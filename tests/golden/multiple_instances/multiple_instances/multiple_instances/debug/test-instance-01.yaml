@@ -82,6 +82,9 @@ data:
     gateway:
       spec:
         gatewayClassName: "test-instances-01"
+        infrastructure:
+          parametersRef:
+            group: "example.com"
         listeners:
         - allowedRoutes:
             namespaces:
