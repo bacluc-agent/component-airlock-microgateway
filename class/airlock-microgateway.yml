@@ -12,4 +12,4 @@ parameters:
       - input_paths:
           - ${_base_directory}/component/monitoring.jsonnet
         input_type: jsonnet
-        output_path: ${_instance}
+        output_path: .
