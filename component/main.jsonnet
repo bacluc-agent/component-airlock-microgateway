@@ -174,10 +174,6 @@ local withGatewayRefs(route, gatewayName) =
 // string-keyed helper is resourceName above, used solely to resolve derived
 // names); derived cross-references are inlined per type and explicit instance
 // params still win via the final mergePatch.
-// Exception: httpRedirectResource's parentRef fill (withGatewayRefs) runs after the
-// instance mergePatch at the call site below, because mergePatch replaces the
-// parentRefs array wholesale -- a pre-merge fill would be lost when an instance
-// sets parentRefs. The fill only adds `name` when absent, so an explicit name wins.
 local gatewayResource(name) =
   std.mergePatch(
     std.mergePatch(
@@ -222,15 +218,18 @@ local gatewayParametersResource(name) =
     if has(params.instances[name], 'gatewayParameters') then params.instances[name].gatewayParameters else {}
   );
 
-local httpRedirectResource(name) =
-  std.mergePatch(
+// parentRef fill runs after the instance mergePatch (inside this helper):
+// mergePatch replaces parentRefs wholesale, so a pre-merge fill would be
+// lost when an instance sets parentRefs. Fill only adds `name` when absent.
+local httpRedirectResource(name, gatewayName) =
+  withGatewayRefs(std.mergePatch(
     httpRoute(kube.hyphenate(name)) + com.makeMergeable(
       if has(params.default, 'httpRedirect')
       then std.mergePatch(params.default.httpRedirect, metadataNamespace(name))
       else metadataNamespace(name)
     ),
     if has(params.instances[name], 'httpRedirect') then params.instances[name].httpRedirect else {}
-  );
+  ), gatewayName);
 
 local pdbResource(name, gatewayName) =
   std.mergePatch(
@@ -318,7 +317,7 @@ local instanceResources = std.flatMap(
     [
       gatewayResource(name),
       gatewayParametersResource(name),
-      withGatewayRefs(httpRedirectResource(name), gatewayName),
+      httpRedirectResource(name, gatewayName),
       pdbResource(name, gatewayName),
       egressNetpolResource(name, gatewayName),
       sessionHandlingResource(name),
