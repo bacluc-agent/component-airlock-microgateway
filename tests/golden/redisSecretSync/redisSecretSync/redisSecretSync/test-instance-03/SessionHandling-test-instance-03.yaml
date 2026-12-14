@@ -5,3 +5,7 @@ metadata:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
   name: test-instance-03
   namespace: test-instance-03
+spec:
+  persistence:
+    redisProviderRef:
+      name: test-instance-03

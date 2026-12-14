@@ -6,6 +6,9 @@ metadata:
   name: test-instance-03
   namespace: test-instance-03
 spec:
+  defaults:
+    sessionHandlingRef:
+      name: test-instance-03
   kubernetes:
     deployment:
       replicas: 2
