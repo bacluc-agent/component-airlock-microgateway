@@ -63,8 +63,10 @@ local namespaces = {
   if instance.value != null
 };
 
-// The final name of a resource, derived from the instance name unless the
-// user overrides metadata.name in the instance parameters.
+// The final name of a resource, in precedence order: the instance's
+// <field>.metadata.name override, then default.<field>.metadata.name,
+// then the hyphenated instance name. Sole string-keyed helper; callers
+// pass the field name explicitly.
 local resourceName(field, name) =
   if has(params.instances[name], field)
      && has(params.instances[name][field], 'metadata')
@@ -76,16 +78,13 @@ local resourceName(field, name) =
   then params.default[field].metadata.name
   else kube.hyphenate(name);
 
-local CiliumNetworkPolicy(name) = {
+local CiliumNetworkPolicy = {
   apiVersion: 'cilium.io/v2',
   kind: 'CiliumNetworkPolicy',
-  metadata: {
-    name: name,
-  },
 };
 
 local GatewayCNPEgress(namespace, gatewayName) =
-  CiliumNetworkPolicy(namespace) {
+  CiliumNetworkPolicy {
     metadata: {
       name: 'internal-dns-egress',
       namespace: namespace,
@@ -130,7 +129,7 @@ local GatewayCNPEgress(namespace, gatewayName) =
   };
 
 local GatewayCNPIngress(namespace, gatewayName) =
-  CiliumNetworkPolicy(namespace) {
+  CiliumNetworkPolicy {
     metadata: {
       name: 'allow-ingress-world',
       namespace: namespace,
@@ -171,8 +170,10 @@ local withGatewayRefs(route, gatewayName) =
 
 // Merge order (last wins): generator, default+namespace, derived values, instance params.
 // Each resource type has its own explicit helper so the generation is transparent
-// (no string-dispatched or generic merge wrapper); derived cross-references are
-// inlined per type and explicit instance params still win via the final mergePatch.
+// (no string-dispatched or generic merge wrapper for resources; the only
+// string-keyed helper is resourceName above, used solely to resolve derived
+// names); derived cross-references are inlined per type and explicit instance
+// params still win via the final mergePatch.
 local gatewayResource(name) =
   std.mergePatch(
     std.mergePatch(
