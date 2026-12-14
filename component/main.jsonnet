@@ -174,6 +174,10 @@ local withGatewayRefs(route, gatewayName) =
 // string-keyed helper is resourceName above, used solely to resolve derived
 // names); derived cross-references are inlined per type and explicit instance
 // params still win via the final mergePatch.
+// Exception: httpRedirectResource's parentRef fill (withGatewayRefs) runs after the
+// instance mergePatch at the call site below, because mergePatch replaces the
+// parentRefs array wholesale -- a pre-merge fill would be lost when an instance
+// sets parentRefs. The fill only adds `name` when absent, so an explicit name wins.
 local gatewayResource(name) =
   std.mergePatch(
     std.mergePatch(
